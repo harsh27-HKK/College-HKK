@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College HQ — Student Tracker</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#182033;--muted:#748096;--line:#e7eaf1;--accent:#635bdb;--accent2:#8b84ff;--green:#16865b;--amber:#b7791f;--red:#c44747;--shadow:0 12px 32px rgba(31,42,68,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:650}button.secondary{background:#f0efff;color:#5149c6}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--red)}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#171b2c;color:#fff;padding:26px 17px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;gap:11px;align-items:center;padding:0 9px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#928bff,#5a50d6);display:grid;place-items:center;font-weight:900}.brand strong{font-size:17px;display:block}.brand small{color:#a9aec3}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#aeb4c9;text-align:left;font-weight:600;padding:12px 13px}.nav button.active,.nav button:hover{background:#292e45;color:#fff}.side-note{margin-top:auto;background:#242940;border:1px solid #343a55;border-radius:15px;padding:14px;color:#c4c9da;font-size:13px}.main{padding:30px clamp(18px,4vw,48px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:27px}.eyebrow{color:var(--accent);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.top h1{margin:3px 0 0;font-size:29px;letter-spacing:-.7px}.top p{margin:3px 0;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:19px}.stat,.panel,.subject-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:18px}.stat .label{color:var(--muted);font-size:13px;font-weight:600}.stat .num{font-size:29px;font-weight:800;margin-top:4px}.stat .sub{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:17px}.panel{padding:20px;margin-bottom:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted)}.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px}.task .task-info{flex:1;min-width:0}.task-title{font-weight:700}.task-meta{font-size:12px;color:var(--muted)}.pill{font-size:11px;padding:4px 8px;border-radius:30px;font-weight:750;white-space:nowrap;background:#f0efff;color:#5149c6}.pill.done{background:#e7f7ef;color:var(--green)}.pill.progress{background:#fff4df;color:var(--amber)}.pill.overdue{background:#fff0f0;color:var(--red)}.progressbar{height:8px;border-radius:20px;background:#eceef5;overflow:hidden}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.subject-card{padding:17px}.subject-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.subject-card h3{margin:0;font-size:15px}.subject-card small{color:var(--muted)}.subject-card .progressbar{margin:14px 0 8px}.subject-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{max-width:230px}.field, input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);width:100%;outline:none}.field:focus,input:focus,select:focus,textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #8b84ff22}.toolbar input{flex:1;min-width:180px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700}td strong{font-size:14px}.row-actions{display:flex;gap:6px}.row-actions button{padding:6px 9px;font-size:12px}.empty{text-align:center;padding:30px;color:var(--muted)}.module-subject{margin-bottom:20px}.module-subject h3{margin:0 0 10px}.module-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.module-row:last-child{border:0}.module-row label{flex:1}.module-row select{width:auto;min-width:135px;padding:7px}.modal-back{position:fixed;inset:0;background:#12172a77;display:none;place-items:center;padding:18px;z-index:10}.modal-back.show{display:grid}.modal{background:#fff;border-radius:18px;padding:23px;width:min(540px,100%);box-shadow:0 25px 80px #0003;max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.form-field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:20px;right:20px;background:#20263a;color:white;padding:11px 16px;border-radius:12px;display:none;z-index:20}.small{font-size:12px}.calendar-list{display:grid;gap:10px}.date-item{display:flex;gap:13px;align-items:center;border:1px solid var(--line);padding:12px;border-radius:12px}.date-box{background:#f0efff;color:#5149c6;border-radius:10px;padding:7px 10px;text-align:center;min-width:50px;font-weight:800}.date-box small{display:block;font-size:10px}.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:13px 15px;gap:12px}.brand{padding:0 4px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding:22px 16px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.top h1{font-size:25px}.subject-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.stat{padding:14px}.stat .num{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">HQ</div><div><strong>College HQ</strong><small>Student command centre</small></div></div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-view="tasks">☷ &nbsp; Assignments & work</button>
+    <button data-view="modules">▤ &nbsp; Syllabus tracker</button>
+    <button data-view="calendar">◷ &nbsp; Deadlines</button>
+  </nav>
+  <div class="side-note"><strong>Keep it moving.</strong><br>Small progress every day adds up. Your changes are saved in this browser.</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">Your semester, organised</div><h1 id="pageTitle">Dashboard</h1><p id="todayLine">A clear view of what needs your attention.</p></div>
+    <div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button onclick="openTaskModal()">+ Add task</button></div>
+  </header>
+
+  <section id="dashboard" class="view active">
+    <div class="stats">
+      <div class="stat"><div class="label">Total tasks</div><div class="num" id="statTotal">0</div><div class="sub">Assignments, practicals & more</div></div>
+      <div class="stat"><div class="label">Completed</div><div class="num" id="statDone">0</div><div class="sub">Tasks marked complete</div></div>
+      <div class="stat"><div class="label">Pending</div><div class="num" id="statPending">0</div><div class="sub">Still on your list</div></div>
+      <div class="stat"><div class="label">Syllabus progress</div><div class="num" id="statModules">0%</div><div class="sub">Across five Prelim subjects</div></div>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="panel"><div class="panel-head"><h2>Upcoming & active work</h2><button class="ghost" onclick="showView('tasks')">View all</button></div><div id="dashTasks" class="task-list"></div></div>
+        <div class="panel"><div class="panel-head"><h2>Subject progress</h2><button class="ghost" onclick="showView('modules')">Open tracker</button></div><div id="dashSubjects" class="subject-grid"></div></div>
+      </div>
+      <div>
+        <div class="panel"><div class="panel-head"><h2>Next deadlines</h2><span class="muted small">By due date</span></div><div id="dashDeadlines" class="calendar-list"></div></div>
+        <div class="panel"><h2>Quick note</h2><p class="muted small">Use task types to separate assignments, practical files, submissions, tests and personal reminders. Add due dates so important work appears here.</p><button class="secondary" onclick="openTaskModal()">Add your first task</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tasks" class="view">
+    <div class="panel">
+      <div class="panel-head"><h2>Assignments & college work</h2><button onclick="openTaskModal()">+ Add task</button></div>
+      <div class="toolbar"><input id="taskSearch" placeholder="Search tasks..." oninput="renderTasks()"><select id="taskSubject" onchange="renderTasks()"><option value="">All subjects</option></select><select id="taskStatus" onchange="renderTasks()"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select><select id="taskType" onchange="renderTasks()"><option value="">All types</option><option>Assignment</option><option>Practical</option><option>Submission</option><option>Test / Exam</option><option>Other</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Task</th><th>Subject</th><th>Type</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="taskTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="modules" class="view">
+    <div class="panel"><div class="panel-head"><div><h2>Syllabus tracker</h2><p class="muted small">Update each module as you study it.</p></div><span class="pill" id="moduleCount">0 / 30 complete</span></div><div id="moduleSubjects"></div></div>
+  </section>
+
+  <section id="calendar" class="view">
+    <div class="panel"><div class="panel-head"><h2>Deadline planner</h2><button onclick="openTaskModal()">+ Add deadline</button></div><p class="muted small">All tasks with a due date appear here, earliest first.</p><div id="allDeadlines" class="calendar-list"></div></div>
+  </section>
+  <div class="footer">College HQ · Your data stays in this browser unless you export a backup.</div>
+</main>
+</div>
+
+<div class="modal-back" id="taskModal">
+ <div class="modal">
+  <h2 id="modalTitle">Add a task</h2>
+  <form id="taskForm">
+   <input type="hidden" id="editId">
+   <div class="form-grid">
+    <div class="form-field full"><label>Task name *</label><input id="taskName" required placeholder="e.g. Complete Maths assignment 2"></div>
+    <div class="form-field"><label>Subject</label><select id="formSubject"></select></div>
+    <div class="form-field"><label>Type</label><select id="formType"><option>Assignment</option><option>Practical</option><option>Submission</option><option>Test / Exam</option><option>Other</option></select></div>
+    <div class="form-field"><label>Due date</label><input id="taskDue" type="date"></div>
+    <div class="form-field"><label>Status</label><select id="formStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+    <div class="form-field full"><label>Notes (optional)</label><textarea id="taskNotes" rows="3" placeholder="Instructions, page numbers, what remains..."></textarea></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="ghost" onclick="closeModal()">Cancel</button><button type="submit">Save task</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const subjects=[
+ {id:'math',name:'Engineering Mathematics I',short:'EM-I',modules:['Complex Numbers','Hyperbolic Function and Logarithm of Complex Numbers','Successive Differentiation','Partial Differentiation and Applications','Matrices','Numerical Methods']},
+ {id:'phy',name:'Engineering Physics I',short:'EP-I',modules:['Fibre Optics','Lasers','Interference in Thin Films','Electrodynamics','Quantum Physics','Nano-science and Nanotechnology']},
+ {id:'chem',name:'Engineering Chemistry I',short:'EC-I',modules:['Water Technology','Polymers','Phase Rule and Applications','Introduction to Composites','Lubricants','Solid and Hazardous Waste Management']},
+ {id:'beee',name:'Basic Electrical and Electronics Engineering',short:'BEEE',modules:['DC Circuits','AC Circuits','Three Phase Circuits','Transformer','DC Machines','Electronics']},
+ {id:'spa',name:'Structured Programming Approach using C',short:'SPA',modules:['Introduction to Computer, Algorithm and Flowchart','Fundamentals of C-Programming','Control Structures','Functions and Parameters','Arrays, Strings and Structures','Pointers']}
+];
+const KEY='collegeHQ_v1';
+// Some mobile browsers restrict localStorage for files opened directly (file://).
+// Keep the tracker usable in-memory if browser storage is unavailable.
+let storageAvailable=true;
+function readSaved(){try{return localStorage.getItem(KEY)}catch(e){storageAvailable=false;return null}}
+function writeSaved(value){try{localStorage.setItem(KEY,value);storageAvailable=true}catch(e){storageAvailable=false;showToast('Browser storage blocked: export a backup before closing this page.')}}
+let data=(()=>{try{return JSON.parse(readSaved()||'null')||{tasks:[],modules:{}}}catch(e){return {tasks:[],modules:{}}}})();
+subjects.forEach(s=>s.modules.forEach((m,i)=>{let k=s.id+'_'+i;if(!data.modules[k])data.modules[k]='Not started'}));
+function save(){writeSaved(JSON.stringify(data));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function subjectName(id){return subjects.find(s=>s.id===id)?.short||'General'}
+function statusClass(s){return s==='Completed'?'done':s==='In Progress'?'progress':''}
+function fmt(d){if(!d)return 'No date';return new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2100)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('pageTitle').textContent=({dashboard:'Dashboard',tasks:'Assignments & work',modules:'Syllabus tracker',calendar:'Deadlines'})[v];if(v==='tasks')renderTasks()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function openTaskModal(id){let t=data.tasks.find(x=>x.id===id);document.getElementById('taskForm').reset();document.getElementById('editId').value=t?.id||'';document.getElementById('modalTitle').textContent=t?'Edit task':'Add a task';document.getElementById('taskName').value=t?.name||'';document.getElementById('formSubject').value=t?.subject||'';document.getElementById('formType').value=t?.type||'Assignment';document.getElementById('taskDue').value=t?.due||'';document.getElementById('formStatus').value=t?.status||'Pending';document.getElementById('taskNotes').value=t?.notes||'';document.getElementById('taskModal').classList.add('show')}
+function closeModal(){document.getElementById('taskModal').classList.remove('show')}
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();try{let id=document.getElementById('editId').value;let item={id:id||String(Date.now()),name:document.getElementById('taskName').value.trim(),subject:document.getElementById('formSubject').value,type:document.getElementById('formType').value,due:document.getElementById('taskDue').value,status:document.getElementById('formStatus').value,notes:document.getElementById('taskNotes').value.trim()};if(id)data.tasks=data.tasks.map(t=>t.id===id?item:t);else data.tasks.push(item);closeModal();save();showToast(id?'Task updated':'Task added')}catch(err){console.error(err);showToast('Could not save task. Please try again.')}});
+function deleteTask(id){if(confirm('Delete this task?')){data.tasks=data.tasks.filter(t=>t.id!==id);save();showToast('Task deleted')}}
+function changeTaskStatus(id,status){let t=data.tasks.find(x=>x.id===id);if(t){t.status=status;save()}}
+function renderTasks(){let q=(document.getElementById('taskSearch')?.value||'').toLowerCase(),sub=document.getElementById('taskSubject')?.value||'',st=document.getElementById('taskStatus')?.value||'',type=document.getElementById('taskType')?.value||'';let list=data.tasks.filter(t=>(t.name+' '+t.notes).toLowerCase().includes(q)&&(!sub||t.subject===sub)&&(!st||t.status===st)&&(!type||t.type===type)).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));document.getElementById('taskTable').innerHTML=list.length?list.map(t=>`<tr><td><strong>${esc(t.name)}</strong>${t.notes?`<div class="muted small">${esc(t.notes)}</div>`:''}</td><td>${esc(subjectName(t.subject))}</td><td>${esc(t.type)}</td><td>${esc(fmt(t.due))}</td><td><select aria-label="Status" onchange="changeTaskStatus('${t.id}',this.value)"><option ${t.status==='Pending'?'selected':''}>Pending</option><option ${t.status==='In Progress'?'selected':''}>In Progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select></td><td><div class="row-actions"><button class="secondary" onclick="openTaskModal('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No tasks found. Add your first assignment or submission.</td></tr>`}
+function subjectProgress(s){let done=s.modules.filter((m,i)=>data.modules[s.id+'_'+i]==='Completed').length;return {done,total:s.modules.length,pct:Math.round(done/s.modules.length*100)}}
+function subjectCard(s){let p=subjectProgress(s);return `<div class="subject-card"><div class="subject-top"><div><h3>${esc(s.short)}</h3><small>${esc(s.name)}</small></div><strong>${p.pct}%</strong></div><div class="progressbar"><span style="width:${p.pct}%"></span></div><div class="subject-foot"><span>${p.done} of ${p.total} modules done</span><span>${p.total-p.done} left</span></div></div>`}
+function renderModules(){let total=0,done=0;document.getElementById('moduleSubjects').innerHTML=subjects.map(s=>{let p=subjectProgress(s);total+=p.total;done+=p.done;return `<div class="module-subject"><div class="panel-head"><h3>${esc(s.name)} <span class="muted small">(${s.short})</span></h3><span class="muted small">${p.done}/${p.total} complete</span></div>${s.modules.map((m,i)=>{let k=s.id+'_'+i,v=data.modules[k];return `<div class="module-row"><label><strong>Module ${i+1}:</strong> ${esc(m)}</label><select onchange="setModule('${k}',this.value)"><option ${v==='Not started'?'selected':''}>Not started</option><option ${v==='In Progress'?'selected':''}>In Progress</option><option ${v==='Completed'?'selected':''}>Completed</option></select></div>`}).join('')}</div>`}).join('');document.getElementById('moduleCount').textContent=`${done} / ${total} complete`;document.getElementById('statModules').textContent=Math.round(done/total*100)+'%'}
+function setModule(k,v){data.modules[k]=v;save()}
+function deadlineHTML(t){let d=t.due?new Date(t.due+'T00:00:00'):null;return `<div class="date-item"><div class="date-box">${d?d.getDate():'—'}<small>${d?d.toLocaleDateString(undefined,{month:'short'}):'DATE'}</small></div><div style="flex:1"><strong>${esc(t.name)}</strong><div class="muted small">${esc(subjectName(t.subject))} · ${esc(t.type)} · ${esc(fmt(t.due))}</div></div><span class="pill ${statusClass(t.status)}">${esc(t.status)}</span></div>`}
+function renderAll(){let total=data.tasks.length,done=data.tasks.filter(t=>t.status==='Completed').length,pending=total-done;document.getElementById('statTotal').textContent=total;document.getElementById('statDone').textContent=done;document.getElementById('statPending').textContent=pending;renderModules();document.getElementById('dashSubjects').innerHTML=subjects.map(subjectCard).join('');let active=data.tasks.filter(t=>t.status!=='Completed').sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));document.getElementById('dashTasks').innerHTML=active.length?active.slice(0,5).map(t=>`<div class="task"><div class="task-info"><div class="task-title">${esc(t.name)}</div><div class="task-meta">${esc(subjectName(t.subject))} · ${esc(t.type)} · ${esc(fmt(t.due))}</div></div><span class="pill ${statusClass(t.status)}">${esc(t.status)}</span></div>`).join(''):'<div class="empty">Nothing pending right now. Add tasks as they come in.</div>';let deadlines=data.tasks.filter(t=>t.due&&t.status!=='Completed').sort((a,b)=>a.due.localeCompare(b.due));document.getElementById('dashDeadlines').innerHTML=deadlines.length?deadlines.slice(0,5).map(deadlineHTML).join(''):'<div class="empty">No upcoming deadlines added.</div>';document.getElementById('allDeadlines').innerHTML=deadlines.length?deadlines.map(deadlineHTML).join(''):'<div class="empty">No deadlines yet. Add a task with a due date.</div>';renderTasks()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='college-hq-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Backup exported')}
+function importData(){let i=document.createElement('input');i.type='file';i.accept='application/json';i.onchange=()=>{let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.modules)throw 0;data=x;save();showToast('Backup restored')}catch(e){alert('That backup file is not valid.')}};r.readAsText(f)};i.click()}
+Object.assign(window,{openTaskModal,closeModal,showView,exportData,deleteTask,changeTaskStatus,setModule});
+let opts=subjects.map(s=>`<option value="${s.id}">${s.short} — ${s.name}</option>`).join('');document.getElementById('formSubject').innerHTML='<option value="">General / Other</option>'+opts;document.getElementById('taskSubject').innerHTML+='<option value="math">EM-I</option><option value="phy">EP-I</option><option value="chem">EC-I</option><option value="beee">BEEE</option><option value="spa">SPA</option>';
+document.getElementById('todayLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Your college work, in one place.';
+renderAll();
+</script>
+</body>
+</html>
